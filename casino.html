@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Casino Games | Fictional Entertainment Only</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2f2a 0%, #071a17 100%);
+            min-height: 100vh;
+            color: #f5e7d9;
+        }
+
+        /* Disclaimer Banner */
+        .disclaimer {
+            background-color: #000000cc;
+            color: #ffaa66;
+            text-align: center;
+            padding: 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-bottom: 2px solid #d4af37;
+            backdrop-filter: blur(4px);
+        }
+
+        .disclaimer span {
+            color: #ffdd99;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f5e7a4, #c9a53b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .sub {
+            color: #b9d8c1;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Game Cards Grid */
+        .games-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: #1e3a2fcc;
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 20px;
+            width: 320px;
+            text-align: center;
+            border: 1px solid #d4af37aa;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            border-color: #f3c550;
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 10px 0;
+            color: #ffdfa5;
+        }
+
+        .credit-info {
+            background: #00000066;
+            padding: 8px;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        button {
+            background: #d4af37;
+            border: none;
+            color: #1e2a1c;
+            font-weight: bold;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #ffcd4a;
+            transform: scale(1.02);
+            box-shadow: 0 0 8px #ffdf80;
+        }
+
+        .slot-machine {
+            background: #0a1f1b;
+            padding: 20px;
+            border-radius: 28px;
+            margin: 20px 0;
+        }
+
+        .reels {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .reel {
+            background: #fdf8ec;
+            color: #1e3a2f;
+            font-size: 3.5rem;
+            font-weight: bold;
+            width: 80px;
+            padding: 20px 0;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: inset 0 0 5px #333, 0 6px 0 #ad8b37;
+            font-family: monospace;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+            background: #00000077;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .reset-area {
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.8rem;
+            border-top: 1px solid #d4af3755;
+            margin-top: 20px;
+        }
+
+        .fake-credits {
+            font-family: monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffdd88;
+        }
+    </style>
+</head>
+<body>
+
+<div class="disclaimer">
+    ⚠️ DEMO / FICTIONAL WEBSITE – FOR EDUCATIONAL & PORTFOLIO USE ONLY ⚠️ <br>
+    <span>No real money, no real gambling, no purchases. This is a game simulation with fake credits.</span>
+</div>
+
+<header>
+    <h1>🎲 VIRTUAL CASINO By OzzyGamingCFPH</h1>
+    <p class="sub">✨ Demo Slot Machine | Play with 100% Fake Credits ✨</p>
+</header>
+
+<div class="games-grid">
+    <!-- Slot Machine Demo Game -->
+    <div class="game-card">
+        <div class="game-icon">🎰</div>
+        <h2>LUCKY SPINS</h2>
+        <div class="credit-info">
+            💰 FAKE CREDITS: <span id="creditDisplay" class="fake-credits">100</span>
+        </div>
+        <div class="slot-machine">
+            <div class="reels">
+                <div class="reel" id="reel1">🍒</div>
+                <div class="reel" id="reel2">🍒</div>
+                <div class="reel" id="reel3">🍒</div>
+            </div>
+            <button id="spinBtn">🎲 SPIN (cost 5)</button>
+            <div id="slotMessage" class="message">Click SPIN to try your luck!</div>
+        </div>
+        <button id="resetCreditsBtn">🔄 Reset Fake Credits</button>
+        <p style="font-size: 0.75rem; margin-top: 12px;">🎮 Demo Only – Winning gives fake points, no value.</p>
+    </div>
+
+    <!-- Info Card - other games demo style -->
+    <div class="game-card">
+        <div class="game-icon">🃏</div>
+        <h2>Card Table Demo</h2>
+        <p>Blackjack · Poker · Baccarat</p>
+        <div class="credit-info">🎴 Visual Demo Interface</div>
+        <button disabled style="opacity:0.6; cursor:not-allowed;">🔒 Demo Preview</button>
+        <p style="font-size: 0.75rem;">(Interactive slot machine above)</p>
+    </div>
+
+    <!-- Info Card - rules -->
+    <div class="game-card">
+        <div class="game-icon">📜</div>
+        <h2>Game Rules</h2>
+        <p>✔️ 100% fake credits<br>✔️ No real transactions<br>✔️ For portfolio/coding practice<br>🎯 Match 3 symbols = win +15 fake credits</p>
+        <p style="margin-top:12px;"><strong>🎁 Jackpot Demo:</strong> 7️⃣7️⃣7️⃣ = +50</p>
+    </div>
+</div>
+
+<footer>
+    <p>Ano ozz naniniwala kana na kaya ko?</p>
+    <p style="margin-top: 8px;">© 2026 LanceL Incorporated</p>
+</footer>
+
+<script>
+    // ---------- FAKE CREDITS SYSTEM (Demo only) ----------
+    let fakeCredits = 100;
+    const creditDisplay = document.getElementById('creditDisplay');
+    const reel1El = document.getElementById('reel1');
+    const reel2El = document.getElementById('reel2');
+    const reel3El = document.getElementById('reel3');
+    const spinBtn = document.getElementById('spinBtn');
+    const slotMessage = document.getElementById('slotMessage');
+    const resetBtn = document.getElementById('resetCreditsBtn');
+
+    // symbols array for slot machine (emojis)
+    const symbols = ['🍒', '🍋', '🍊', '7️⃣', '💎', '🔔'];
+
+    function updateCreditUI() {
+        creditDisplay.innerText = fakeCredits;
+        if (fakeCredits < 5) {
+            spinBtn.disabled = true;
+            spinBtn.style.opacity = "0.5";
+            spinBtn.style.cursor = "not-allowed";
+            slotMessage.innerText = "⚠️ Not enough fake credits! Press RESET to play more.";
+        } else {
+            spinBtn.disabled = false;
+            spinBtn.style.opacity = "1";
+            spinBtn.style.cursor = "pointer";
+        }
+    }
+
+    function getRandomSymbol() {
+        return symbols[Math.floor(Math.random() * symbols.length)];
+    }
+
+    function spinReels() {
+        return [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
+    }
+
+    function calculateWin(reelsArray, betAmount) {
+        const [a, b, c] = reelsArray;
+        if (a === b && b === c) {
+            // JACKPOT for three 7️⃣
+            if (a === '7️⃣') {
+                return betAmount * 10; // +50 if bet =5
+            }
+            // regular triple
+            return betAmount * 3; // +15 if bet=5
+        }
+        // two same? small bonus
+        if (a === b || b === c || a === c) {
+            return betAmount * 1; // +5 (just return bet amount as small prize)
+        }
+        return 0;
+    }
+
+    function spinGame() {
+        const spinCost = 5;
+        if (fakeCredits < spinCost) {
+            slotMessage.innerText = "❌ Need more fake credits! Press reset.";
+            return;
+        }
+
+        // deduct cost
+        fakeCredits -= spinCost;
+        updateCreditUI();
+
+        // animate spin effect (quick random change)
+        let spinCount = 0;
+        const spinInterval = setInterval(() => {
+            reel1El.innerText = getRandomSymbol();
+            reel2El.innerText = getRandomSymbol();
+            reel3El.innerText = getRandomSymbol();
+            spinCount++;
+            if (spinCount >= 12) {
+                clearInterval(spinInterval);
+                // final result
+                const finalReels = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
+                reel1El.innerText = finalReels[0];
+                reel2El.innerText = finalReels[1];
+                reel3El.innerText = finalReels[2];
+                
+                const winAmount = calculateWin(finalReels, spinCost);
+                if (winAmount > 0) {
+                    fakeCredits += winAmount;
+                    let winMsg = `🎉 WINNER! +${winAmount} fake credits! 🎉`;
+                    if (finalReels[0] === '7️⃣' && finalReels[1] === '7️⃣' && finalReels[2] === '7️⃣') {
+                        winMsg = `🔥🔥 JACKPOT! +${winAmount} fake credits! 🔥🔥`;
+                    }
+                    slotMessage.innerText = winMsg;
+                } else {
+                    slotMessage.innerText = "😞 No match... Try again!";
+                }
+                updateCreditUI();
+            }
+        }, 50);
+    }
+
+    function resetCredits() {
+        fakeCredits = 100;
+        updateCreditUI();
+        slotMessage.innerText = "✨ Credits reset! Spin to play with 100 fake credits ✨";
+        // reset reels to default cherry
+        reel1El.innerText = '🍒';
+        reel2El.innerText = '🍒';
+        reel3El.innerText = '🍒';
+        spinBtn.disabled = false;
+        spinBtn.style.opacity = "1";
+    }
+
+    spinBtn.addEventListener('click', spinGame);
+    resetBtn.addEventListener('click', resetCredits);
+    
+    // initialize UI
+    updateCreditUI();
+</script>
+</body>
+</html>
